@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><link rel="stylesheet" href="https://s.brightspace.com/lib/fonts/0.6.1/fonts.css"></head><body style="color: rgb(32, 33, 34); font-family: Verdana; font-size: 12pt;"><h1 style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><span style="font-size: 19px;"><b>Eindopdracht: Simulatie Applicatie Ontwerpen en Realiseren met Laravel</b></span></h1>
+<h2 style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Algemene Instructies</b></h2>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Voor deze eindopdracht is het de bedoeling dat je een simulatie applicatie ontwerpt en realiseert met behulp van Laravel. Het is belangrijk dat je geen gebruik maakt van andere externe frameworks, packages of modules; je schrijft dus alles zelf.</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Inschrijven voor het assessment zal op een later moment online komen en wordt aangekondigd via de anouncements. Het assessment is individueel, wat betekent dat je alle code moet kennen en begrijpen. Zorg ervoor dat je goed voorbereid naar het assessment komt en je eigen code goed kent.</p>
+<h3 style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Future Factory</b></h3>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Future Factory is een bedrijf dat zich richt op de productie van voertuigen die werken op waterstof of elektriciteit. Dit varieert van eenvoudige elektrische steps tot vrachtwagens met aanhanger. Momenteel heeft het bedrijf drie robots in gebruik om deze voertuigen in elkaar te zetten. Het doel is om deze robots zo efficiënt mogelijk in te zetten via een planningssysteem.</p>
+<ul style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin: 0cm 0cm 0cm 0.2px; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif; text-indent: 0.2px;">Robot TwoWheels: Verantwoordelijk voor alle tweewielers.</li>
+<li style="margin: 0cm 0cm 0cm 0.2px; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif; text-indent: 0.2px;">Robot HydroBoy: Verantwoordelijk voor waterstofvoertuigen.</li>
+<li style="margin: 0cm 0cm 0cm 0.2px; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif; text-indent: 0.2px;">Robot HeavyD: Verantwoordelijk voor zware voertuigen.</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Deze robots kunnen zelfstandig een voertuig in elkaar zetten, maar daarvoor hebben ze verschillende modules nodig.</p>
+<h2 style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Voertuigen</b></h2>
+<p style="margin: 0cm; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Future Factory produceert de volgende type voertuigen:</p>
+<ul type="disc" style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin-bottom: 0cm; margin-top: 0cm; margin-right: 0cm; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Step</li>
+<li style="margin-bottom: 0cm; margin-top: 0cm; margin-right: 0cm; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Fiets</li>
+<li style="margin-bottom: 0cm; margin-top: 0cm; margin-right: 0cm; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Scooter</li>
+<li style="margin-bottom: 0cm; margin-top: 0cm; margin-right: 0cm; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Personenauto</li>
+<li style="margin-bottom: 0cm; margin-top: 0cm; margin-right: 0cm; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Vrachtwagen</li>
+<li style="margin-bottom: 0cm; margin-top: 0cm; margin-right: 0cm; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Bus</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"></p>
+<h2 style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Modules</b></h2>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Ieder voertuig wordt opgebouwd uit de volgende type modules:</p>
+<ul type="disc" style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Chassis</b>: Aantal wielen (2/4/6/8), type voertuig (zie productielijst hier boven), afmetingen (in cm)</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Aandrijving: </b>soort(waterstof/elektriciteit), vermogen (in pk)</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Wielen</b>: Type band (winter, zomer, allseason), diameter (in inc), aantal, geschikt voor chassis (lijst met chassisnamen).</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Stuur</b>: Speciale aanpassingen (vrij), vorm (rond, ovaal, stadium, hexagon)</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Stoelen/zadel(optioneel)</b>: Aantal, stoffering (leer, stof, schapenvacht, kunstleer, metaal)</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Elke module heeft daarnaast de volgende eigenschappen:</p>
+<ul type="disc" style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Benodigde tijd voor montage (in blokken van 2 uur)</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Kosten per module</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Unieke naam</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">afbeelding</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">&nbsp;</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Functionaliteit</b></p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">De applicatie heeft twee hoofdfunctionaliteiten:</p>
+<ol type="1" start="1" style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Het samenstellen van een voertuig</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Het plannen van de fabricage van een voertuig</li>
+</ol>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Samenstellen</b></p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Om een voertuig te maken, moet je een combinatie van verschillende modules samenstellen. Uiteindelijk kun je een combinatie opslaan en deze gebruiken voor de planning.</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Een voertuigsamenstelling bestaat uit een set van modules in een bepaalde volgorde. De installatievolgorde van moduletypes is als volgt: Eerst wordt het chassis gemonteerd, daarna de aandrijving en de wielen en vervolgens de binnenkant. Daarbij wordt er begonnen met het stuur en daarna de stoelen of het zadel.</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Voorbeeld: futureama model ZED</p>
+<ul type="disc" style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Chassis nikinella</b>: aantal wielen = 4, type voertuig = personenauto, afmetingen = [l =&gt; 400, B =&gt; 186, H =&gt; 165], tijd = 2, prijs = 4400<br><img alt="Chassis Frame - TGP India" src="pic0_20250228125611677.png" height="150" width="224"></li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Aandrijving waterstof138: </b>soort = waterstof, vermogen= 138pk. Tijd = 2, prijs = 32000<br><img alt="Yamaha stoomt waterstof-V8 klaar voor Toyota - AutoWeek" src="pic1_20250228125611706.jpg" height="183" width="275"></li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Wielen Z15-4</b>: Type band= zomerband, diameter = 15, aantal = 4, geschikt voor chassis = [nikinella, centio, nafets, baerd], Tijd = 1, prijs = 1200<br><img alt="Audi A6 S6 4G 20 inch velgen + Zomerbanden Bridgestone Origineel" src="pic2_20250228125611716.jpg" height="153" width="229"></li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Stuur schapenstadium</b>: Speciale aanpassingen = schapenvacht, vorm = stadium, Tijd = 1, prijs = 400</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt 36pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><img alt="Thumbnail Image stadium shaped steering wheel with a sheepskin cover for a car" src="pic3_20250228125611681.jpg" height="171" width="229"></p>
+<ul type="disc" style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Stoelen/zadel(optioneel)</b>: aantal = 5, stoffering = leer, Tijd = 1, prijs = 1600</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt 36pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><img alt="Leren stoelhoes auto 1 stuk rood | bol" src="pic4_20250228125611688.jpg" height="224" width="224"></p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Wanneer de samenstelling compleet is, is er een pagina te zien met alle modules van de samenstelling met de volgende informatie per module:</p>
+<ul style="margin-bottom: 0cm; margin-top: 0px;">
+<li style="margin: 0cm 0cm 0cm 3.0667px; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif; text-indent: 0.4px;">Naam</li>
+<li style="margin: 0cm 0cm 0cm 3.0667px; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif; text-indent: 0.4px;">Afbeelding</li>
+<li style="margin: 0cm 0cm 8pt 3.0667px; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif; text-indent: 0.4px;">Prijs</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Onderaan de pagina staat de totaalprijs van de samenstelling.</p>
+<p style="margin: 0cm 0cm 8pt 36pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">&nbsp;</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Planning</b></p>
+<ul type="disc" style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Er wordt een kalender gegenereerd van 5 dagen met 4 tijdsslots per dag, 2 uur per tijdsslot.</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Een voertuig moet toegevoegd kunnen worden aan de planning.</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">De modules van dit voertuig moeten door de gebruiker verdeeld kunnen worden over de planning.</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Er moet een overzicht gegenereerd kunnen worden van wanneer ieder voertuig compleet gemonteerd is.</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt 36pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">&nbsp;</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Inlogsysteem</b></p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">We hanteren een eenvoudig inlogsysteem met de volgende rollen:</p>
+<ul type="disc" style="margin-top: 0cm; margin-bottom: 0cm;">
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Monteur: Voertuigen samenstellen.</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Planner: Planning maken voor de robots.</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Klant: Voortgang en overzicht van de planning bekijken van het voertuig van de klant.</li>
+<li style="margin-top: 0cm; margin-right: 0cm; margin-bottom: 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Inkoper: Modules beheren</li>
+</ul>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">&nbsp;</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;"><b>Testen</b></p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Het is belangrijk dat iedere applicatie goed getest wordt. Om hier deels aan te voldoen is het een eis dat de logica in de controllers goed getest wordt met behulp van een unit test framework.</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">Mogelijke (gebruikers)inputs en output moeten getest worden met deze unit tests. Let er op dat inputs en outputs binnen bepaalde ranges van waardes vallen - test dus vooral de uiterste gevallen.</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">&nbsp;</p>
+<p style="margin: 0cm 0cm 8pt; line-height: 107%; font-size: 11pt; font-family: Aptos, sans-serif;">&nbsp;</p></body></html>
