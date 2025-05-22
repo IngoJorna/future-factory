@@ -1,17 +1,28 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
+    // Role-specific dashboard routes
+    Route::get('/dashboard/monteur', [DashboardController::class, 'monteur'])
+        ->name('dashboard.monteur');
+    
+    Route::get('/dashboard/planner', [DashboardController::class, 'planner'])
+        ->name('dashboard.planner');
+    
+    Route::get('/dashboard/klant', [DashboardController::class, 'klant'])
+        ->name('dashboard.klant');
+    
+    Route::get('/dashboard/inkoper', [DashboardController::class, 'inkoper'])
+        ->name('dashboard.inkoper');
 
-Route::middleware('auth')->group(function () {
+    // Profile routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
