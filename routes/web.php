@@ -21,6 +21,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     
     Route::get('/dashboard/inkoper', [DashboardController::class, 'inkoper'])
         ->name('dashboard.inkoper');
+    
+    // Fallback dashboard route
+    Route::get('/dashboard', function () {
+        $user = auth()->user();
+        if ($user && $user->role) {
+            return redirect("/dashboard/{$user->role}");
+        }
+        return redirect()->route('dashboard.klant');
+    })->name('dashboard');
 
     // Profile routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
