@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('steering_modules', function (Blueprint $table) {
             $table->id();
             $table->foreignId('module_id')->constrained('modules')->onDelete('cascade');
-            $table->string('special_modifications');
+            $table->string('special_modifications')->nullable();
             $table->string('shape');
             $table->timestamps();
         });

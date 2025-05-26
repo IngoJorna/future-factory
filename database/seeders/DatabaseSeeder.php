@@ -9,7 +9,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            RoleSeeder::class,
+            ModuleSeeder::class,
+            ChassisModuleSeeder::class,
+            EngineModuleSeeder::class,
+            WheelModuleSeeder::class,
+            SteeringModuleSeeder::class,
+            SeatModuleSeeder::class,
         ]);
     }
 }
