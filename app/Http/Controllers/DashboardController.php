@@ -13,6 +13,17 @@ class DashboardController extends Controller
         return view('dashboards.monteur', compact('vehicles'));
     }
 
+    public function showVehicle(Vehicle $vehicle)
+    {
+        $totalPrice = $vehicle->chassisModule->price +
+                     $vehicle->engineModule->price +
+                     $vehicle->wheelModule->price +
+                     $vehicle->steeringModule->price +
+                     $vehicle->seatModule->price;
+
+        return view('dashboards.vehicle-details', compact('vehicle', 'totalPrice'));
+    }
+
     public function planner()
     {
         return view('dashboards.planner');

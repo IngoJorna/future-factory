@@ -13,6 +13,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard/monteur', [DashboardController::class, 'monteur'])
         ->name('dashboard.monteur');
     
+    Route::get('/dashboard/monteur/vehicle/{vehicle}', [DashboardController::class, 'showVehicle'])
+        ->name('dashboard.monteur.vehicle');
+    
     Route::get('/dashboard/planner', [DashboardController::class, 'planner'])
         ->name('dashboard.planner');
     

@@ -12,9 +12,11 @@
                     <h3 class="text-lg font-medium mb-4">Vehicles:</h3>
                     <div class="space-y-4">
                         @forelse($vehicles as $vehicle)
-                            <div class="border p-4 rounded-lg hover:bg-gray-50 w-full">
-                                <h4 class="font-medium text-lg">{{ $vehicle->name }}</h4>
-                            </div>
+                            <a href="{{ route('dashboard.monteur.vehicle', $vehicle) }}" class="block">
+                                <div class="border p-4 rounded-lg hover:bg-gray-50 w-full">
+                                    <h4 class="font-medium text-lg">{{ $vehicle->name }}</h4>
+                                </div>
+                            </a>
                         @empty
                             <div class="text-center text-gray-500">
                                 No vehicles found

@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class Module extends Model
+{
+    protected $fillable = [
+        'name',
+        'image',
+        'price',
+        'montage_time',
+        'type',
+    ];
+
+    public function chassisModule(): HasOne
+    {
+        return $this->hasOne(ChassisModule::class);
+    }
+
+    public function engineModule(): HasOne
+    {
+        return $this->hasOne(EngineModule::class);
+    }
+
+    public function wheelModule(): HasOne
+    {
+        return $this->hasOne(WheelModule::class);
+    }
+
+    public function steeringModule(): HasOne
+    {
+        return $this->hasOne(SteeringModule::class);
+    }
+
+    public function seatModule(): HasOne
+    {
+        return $this->hasOne(SeatModule::class);
+    }
+} 
