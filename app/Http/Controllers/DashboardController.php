@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Vehicle;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function monteur()
     {
-        return view('dashboards.monteur');
+        $vehicles = Vehicle::all();
+        return view('dashboards.monteur', compact('vehicles'));
     }
 
     public function planner()
