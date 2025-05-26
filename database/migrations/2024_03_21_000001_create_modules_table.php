@@ -15,6 +15,7 @@ return new class extends Migration
             $table->decimal('price', 10, 2);
             $table->integer('montage_time');
             $table->string('type');
+            $table->string('vehicle_type');
             $table->timestamps();
         });
     }

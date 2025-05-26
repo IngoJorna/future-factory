@@ -51,6 +51,7 @@ class DashboardController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'vehicle_type' => 'required|string|in:step,fiets,scooter,personenauto,vrachtwagen,bus',
             'chassis_module_id' => 'required|exists:modules,id',
             'engine_module_id' => 'required|exists:modules,id',
             'wheel_module_id' => 'required|exists:modules,id',

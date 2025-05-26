@@ -17,6 +17,7 @@ class ModuleSeeder extends Seeder
                 'price' => 2999.99,
                 'montage_time' => 120,
                 'type' => 'chassis',
+                'vehicle_type' => 'step',
             ],
             [
                 'name' => 'Family Car Chassis',
@@ -24,6 +25,7 @@ class ModuleSeeder extends Seeder
                 'price' => 4999.99,
                 'montage_time' => 180,
                 'type' => 'chassis',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Truck Chassis',
@@ -31,6 +33,7 @@ class ModuleSeeder extends Seeder
                 'price' => 8999.99,
                 'montage_time' => 240,
                 'type' => 'chassis',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Scooter Chassis',
@@ -38,6 +41,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1999.99,
                 'montage_time' => 90,
                 'type' => 'chassis',
+                'vehicle_type' => 'scooter',
             ],
             [
                 'name' => 'Bus Chassis',
@@ -45,6 +49,7 @@ class ModuleSeeder extends Seeder
                 'price' => 12999.99,
                 'montage_time' => 300,
                 'type' => 'chassis',
+                'vehicle_type' => 'bus',
             ],
             [
                 'name' => 'Compact City Car',
@@ -52,6 +57,7 @@ class ModuleSeeder extends Seeder
                 'price' => 4499.99,
                 'montage_time' => 160,
                 'type' => 'chassis',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Electric Scooter',
@@ -59,6 +65,7 @@ class ModuleSeeder extends Seeder
                 'price' => 2199.99,
                 'montage_time' => 95,
                 'type' => 'chassis',
+                'vehicle_type' => 'scooter',
             ],
             [
                 'name' => 'Delivery Truck',
@@ -66,6 +73,7 @@ class ModuleSeeder extends Seeder
                 'price' => 7999.99,
                 'montage_time' => 220,
                 'type' => 'chassis',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Mini Bus',
@@ -73,6 +81,7 @@ class ModuleSeeder extends Seeder
                 'price' => 9999.99,
                 'montage_time' => 260,
                 'type' => 'chassis',
+                'vehicle_type' => 'bus',
             ],
             [
                 'name' => 'Compact Step',
@@ -80,6 +89,7 @@ class ModuleSeeder extends Seeder
                 'price' => 2799.99,
                 'montage_time' => 110,
                 'type' => 'chassis',
+                'vehicle_type' => 'step',
             ],
             [
                 'name' => 'SUV Chassis',
@@ -87,6 +97,7 @@ class ModuleSeeder extends Seeder
                 'price' => 5499.99,
                 'montage_time' => 190,
                 'type' => 'chassis',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Performance Scooter',
@@ -94,6 +105,7 @@ class ModuleSeeder extends Seeder
                 'price' => 2499.99,
                 'montage_time' => 100,
                 'type' => 'chassis',
+                'vehicle_type' => 'scooter',
             ],
             [
                 'name' => 'Heavy Truck',
@@ -101,6 +113,7 @@ class ModuleSeeder extends Seeder
                 'price' => 9999.99,
                 'montage_time' => 260,
                 'type' => 'chassis',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Articulated Bus',
@@ -108,6 +121,7 @@ class ModuleSeeder extends Seeder
                 'price' => 14999.99,
                 'montage_time' => 340,
                 'type' => 'chassis',
+                'vehicle_type' => 'bus',
             ],
             [
                 'name' => 'Cargo Step',
@@ -115,6 +129,7 @@ class ModuleSeeder extends Seeder
                 'price' => 3299.99,
                 'montage_time' => 130,
                 'type' => 'chassis',
+                'vehicle_type' => 'step',
             ],
             [
                 'name' => 'Sports Car',
@@ -122,6 +137,7 @@ class ModuleSeeder extends Seeder
                 'price' => 5999.99,
                 'montage_time' => 200,
                 'type' => 'chassis',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Urban Scooter',
@@ -129,6 +145,7 @@ class ModuleSeeder extends Seeder
                 'price' => 2299.99,
                 'montage_time' => 95,
                 'type' => 'chassis',
+                'vehicle_type' => 'scooter',
             ],
             [
                 'name' => 'Light Truck',
@@ -136,6 +153,7 @@ class ModuleSeeder extends Seeder
                 'price' => 6999.99,
                 'montage_time' => 200,
                 'type' => 'chassis',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Shuttle Bus',
@@ -143,6 +161,7 @@ class ModuleSeeder extends Seeder
                 'price' => 11999.99,
                 'montage_time' => 280,
                 'type' => 'chassis',
+                'vehicle_type' => 'bus',
             ],
             [
                 'name' => 'Utility Step',
@@ -150,6 +169,7 @@ class ModuleSeeder extends Seeder
                 'price' => 3099.99,
                 'montage_time' => 125,
                 'type' => 'chassis',
+                'vehicle_type' => 'step',
             ],
 
             // Engine modules
@@ -159,6 +179,7 @@ class ModuleSeeder extends Seeder
                 'price' => 3999.99,
                 'montage_time' => 150,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Electric City Engine',
@@ -166,6 +187,7 @@ class ModuleSeeder extends Seeder
                 'price' => 3499.99,
                 'montage_time' => 120,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'High-Performance Hydrogen',
@@ -173,6 +195,7 @@ class ModuleSeeder extends Seeder
                 'price' => 7999.99,
                 'montage_time' => 180,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Electric Long-Range',
@@ -180,6 +203,7 @@ class ModuleSeeder extends Seeder
                 'price' => 5999.99,
                 'montage_time' => 160,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Commercial Hydrogen Engine',
@@ -187,6 +211,7 @@ class ModuleSeeder extends Seeder
                 'price' => 9999.99,
                 'montage_time' => 200,
                 'type' => 'engine',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Urban Electric Scooter',
@@ -194,6 +219,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1499.99,
                 'montage_time' => 60,
                 'type' => 'engine',
+                'vehicle_type' => 'scooter',
             ],
             [
                 'name' => 'Mid-Range Hydrogen',
@@ -201,6 +227,7 @@ class ModuleSeeder extends Seeder
                 'price' => 4999.99,
                 'montage_time' => 140,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Performance Electric',
@@ -208,6 +235,7 @@ class ModuleSeeder extends Seeder
                 'price' => 6999.99,
                 'montage_time' => 170,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Heavy-Duty Hydrogen',
@@ -215,6 +243,7 @@ class ModuleSeeder extends Seeder
                 'price' => 10999.99,
                 'montage_time' => 220,
                 'type' => 'engine',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'City Electric',
@@ -222,6 +251,7 @@ class ModuleSeeder extends Seeder
                 'price' => 2999.99,
                 'montage_time' => 110,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Compact Electric',
@@ -229,6 +259,7 @@ class ModuleSeeder extends Seeder
                 'price' => 2799.99,
                 'montage_time' => 100,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'High-Efficiency Hydrogen',
@@ -236,6 +267,7 @@ class ModuleSeeder extends Seeder
                 'price' => 5499.99,
                 'montage_time' => 150,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Urban Electric',
@@ -243,6 +275,7 @@ class ModuleSeeder extends Seeder
                 'price' => 3299.99,
                 'montage_time' => 120,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Commercial Electric',
@@ -250,6 +283,7 @@ class ModuleSeeder extends Seeder
                 'price' => 7999.99,
                 'montage_time' => 190,
                 'type' => 'engine',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Industrial Hydrogen',
@@ -257,6 +291,7 @@ class ModuleSeeder extends Seeder
                 'price' => 11999.99,
                 'montage_time' => 240,
                 'type' => 'engine',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Light Electric',
@@ -264,6 +299,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1999.99,
                 'montage_time' => 80,
                 'type' => 'engine',
+                'vehicle_type' => 'scooter',
             ],
             [
                 'name' => 'Medium Hydrogen',
@@ -271,6 +307,7 @@ class ModuleSeeder extends Seeder
                 'price' => 5999.99,
                 'montage_time' => 160,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'High-Performance Electric',
@@ -278,6 +315,7 @@ class ModuleSeeder extends Seeder
                 'price' => 6499.99,
                 'montage_time' => 170,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Heavy Hydrogen',
@@ -285,6 +323,7 @@ class ModuleSeeder extends Seeder
                 'price' => 9499.99,
                 'montage_time' => 210,
                 'type' => 'engine',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Ultra-Efficient Electric',
@@ -292,6 +331,7 @@ class ModuleSeeder extends Seeder
                 'price' => 4499.99,
                 'montage_time' => 130,
                 'type' => 'engine',
+                'vehicle_type' => 'personenauto',
             ],
 
             // Wheel modules
@@ -301,6 +341,7 @@ class ModuleSeeder extends Seeder
                 'price' => 799.99,
                 'montage_time' => 60,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Winter Performance Set',
@@ -308,6 +349,7 @@ class ModuleSeeder extends Seeder
                 'price' => 999.99,
                 'montage_time' => 75,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Summer Sport Wheels',
@@ -315,6 +357,7 @@ class ModuleSeeder extends Seeder
                 'price' => 899.99,
                 'montage_time' => 65,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Heavy-Duty All-Season',
@@ -322,6 +365,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1499.99,
                 'montage_time' => 90,
                 'type' => 'wheel',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Premium Winter Set',
@@ -329,6 +373,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1299.99,
                 'montage_time' => 80,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Off-Road All-Terrain',
@@ -336,6 +381,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1199.99,
                 'montage_time' => 85,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Urban Commuter Set',
@@ -343,6 +389,7 @@ class ModuleSeeder extends Seeder
                 'price' => 699.99,
                 'montage_time' => 55,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Performance Track Wheels',
@@ -350,6 +397,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1499.99,
                 'montage_time' => 90,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Heavy Load Winter Set',
@@ -357,6 +405,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1699.99,
                 'montage_time' => 95,
                 'type' => 'wheel',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'City Bus All-Season',
@@ -364,6 +413,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1899.99,
                 'montage_time' => 100,
                 'type' => 'wheel',
+                'vehicle_type' => 'bus',
             ],
             [
                 'name' => 'Eco-Friendly City Wheels',
@@ -371,6 +421,7 @@ class ModuleSeeder extends Seeder
                 'price' => 849.99,
                 'montage_time' => 65,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Premium Summer Performance',
@@ -378,6 +429,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1399.99,
                 'montage_time' => 85,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Heavy-Duty Winter Set',
@@ -385,6 +437,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1799.99,
                 'montage_time' => 95,
                 'type' => 'wheel',
+                'vehicle_type' => 'vrachtwagen',
             ],
             [
                 'name' => 'Urban Scooter Set',
@@ -392,6 +445,7 @@ class ModuleSeeder extends Seeder
                 'price' => 599.99,
                 'montage_time' => 45,
                 'type' => 'wheel',
+                'vehicle_type' => 'scooter',
             ],
             [
                 'name' => 'Luxury Touring Set',
@@ -399,6 +453,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1099.99,
                 'montage_time' => 70,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Extreme Off-Road',
@@ -406,6 +461,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1599.99,
                 'montage_time' => 90,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'City Bus Winter Set',
@@ -413,6 +469,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1999.99,
                 'montage_time' => 105,
                 'type' => 'wheel',
+                'vehicle_type' => 'bus',
             ],
             [
                 'name' => 'Sport Compact Set',
@@ -420,6 +477,7 @@ class ModuleSeeder extends Seeder
                 'price' => 949.99,
                 'montage_time' => 70,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'All-Weather Touring',
@@ -427,6 +485,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1199.99,
                 'montage_time' => 80,
                 'type' => 'wheel',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Heavy Transport Set',
@@ -434,6 +493,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1699.99,
                 'montage_time' => 95,
                 'type' => 'wheel',
+                'vehicle_type' => 'vrachtwagen',
             ],
 
             // Steering modules
@@ -443,6 +503,7 @@ class ModuleSeeder extends Seeder
                 'price' => 499.99,
                 'montage_time' => 45,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Comfort Steering System',
@@ -450,6 +511,7 @@ class ModuleSeeder extends Seeder
                 'price' => 599.99,
                 'montage_time' => 50,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Premium Steering Control',
@@ -457,6 +519,7 @@ class ModuleSeeder extends Seeder
                 'price' => 799.99,
                 'montage_time' => 55,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Basic Steering Module',
@@ -464,6 +527,7 @@ class ModuleSeeder extends Seeder
                 'price' => 399.99,
                 'montage_time' => 40,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Luxury Steering System',
@@ -471,6 +535,7 @@ class ModuleSeeder extends Seeder
                 'price' => 899.99,
                 'montage_time' => 60,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Racing Steering Wheel',
@@ -478,6 +543,7 @@ class ModuleSeeder extends Seeder
                 'price' => 699.99,
                 'montage_time' => 50,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Ergonomic Steering',
@@ -485,6 +551,7 @@ class ModuleSeeder extends Seeder
                 'price' => 649.99,
                 'montage_time' => 48,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Smart Steering System',
@@ -492,6 +559,7 @@ class ModuleSeeder extends Seeder
                 'price' => 999.99,
                 'montage_time' => 65,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Compact Steering',
@@ -499,6 +567,7 @@ class ModuleSeeder extends Seeder
                 'price' => 349.99,
                 'montage_time' => 35,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Premium Sport',
@@ -506,6 +575,7 @@ class ModuleSeeder extends Seeder
                 'price' => 799.99,
                 'montage_time' => 55,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Urban Steering',
@@ -513,6 +583,7 @@ class ModuleSeeder extends Seeder
                 'price' => 449.99,
                 'montage_time' => 42,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Luxury Comfort',
@@ -520,6 +591,7 @@ class ModuleSeeder extends Seeder
                 'price' => 849.99,
                 'montage_time' => 58,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Performance Control',
@@ -527,6 +599,7 @@ class ModuleSeeder extends Seeder
                 'price' => 749.99,
                 'montage_time' => 52,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Basic Urban',
@@ -534,6 +607,7 @@ class ModuleSeeder extends Seeder
                 'price' => 379.99,
                 'montage_time' => 38,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Premium Urban',
@@ -541,6 +615,7 @@ class ModuleSeeder extends Seeder
                 'price' => 699.99,
                 'montage_time' => 50,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Sport Compact',
@@ -548,6 +623,7 @@ class ModuleSeeder extends Seeder
                 'price' => 599.99,
                 'montage_time' => 45,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Comfort Plus',
@@ -555,6 +631,7 @@ class ModuleSeeder extends Seeder
                 'price' => 799.99,
                 'montage_time' => 55,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Smart Urban',
@@ -562,6 +639,7 @@ class ModuleSeeder extends Seeder
                 'price' => 899.99,
                 'montage_time' => 60,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Basic Sport',
@@ -569,6 +647,7 @@ class ModuleSeeder extends Seeder
                 'price' => 449.99,
                 'montage_time' => 40,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Luxury Sport',
@@ -576,6 +655,7 @@ class ModuleSeeder extends Seeder
                 'price' => 849.99,
                 'montage_time' => 58,
                 'type' => 'steering',
+                'vehicle_type' => 'personenauto',
             ],
 
             // Seat modules
@@ -585,6 +665,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1299.99,
                 'montage_time' => 90,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Basic Fabric Seats',
@@ -592,6 +673,7 @@ class ModuleSeeder extends Seeder
                 'price' => 599.99,
                 'montage_time' => 60,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Premium Sheepskin Seats',
@@ -599,6 +681,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1999.99,
                 'montage_time' => 120,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Synthetic Leather Set',
@@ -606,6 +689,7 @@ class ModuleSeeder extends Seeder
                 'price' => 899.99,
                 'montage_time' => 75,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Metal Racing Seats',
@@ -613,6 +697,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1499.99,
                 'montage_time' => 100,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Memory Foam Seats',
@@ -620,6 +705,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1099.99,
                 'montage_time' => 85,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Alcantara Sport Seats',
@@ -627,6 +713,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1699.99,
                 'montage_time' => 110,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Heated Leather Seats',
@@ -634,6 +721,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1499.99,
                 'montage_time' => 100,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Waterproof Marine Seats',
@@ -641,6 +729,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1799.99,
                 'montage_time' => 115,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Carbon Fiber Bucket Seats',
@@ -648,6 +737,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1999.99,
                 'montage_time' => 120,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Velvet Luxury Seats',
@@ -655,6 +745,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1599.99,
                 'montage_time' => 105,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Mesh Sport Seats',
@@ -662,6 +753,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1299.99,
                 'montage_time' => 90,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Bamboo Fiber Seats',
@@ -669,6 +761,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1199.99,
                 'montage_time' => 85,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Recycled Fabric Seats',
@@ -676,6 +769,7 @@ class ModuleSeeder extends Seeder
                 'price' => 799.99,
                 'montage_time' => 70,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Premium Nappa Leather',
@@ -683,6 +777,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1899.99,
                 'montage_time' => 115,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Microfiber Seats',
@@ -690,6 +785,7 @@ class ModuleSeeder extends Seeder
                 'price' => 899.99,
                 'montage_time' => 75,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Titanium Frame Seats',
@@ -697,6 +793,7 @@ class ModuleSeeder extends Seeder
                 'price' => 2199.99,
                 'montage_time' => 125,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Hybrid Fabric Seats',
@@ -704,6 +801,7 @@ class ModuleSeeder extends Seeder
                 'price' => 999.99,
                 'montage_time' => 80,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Premium Suede Seats',
@@ -711,6 +809,7 @@ class ModuleSeeder extends Seeder
                 'price' => 1799.99,
                 'montage_time' => 110,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
             [
                 'name' => 'Eco-Friendly Seats',
@@ -718,6 +817,7 @@ class ModuleSeeder extends Seeder
                 'price' => 849.99,
                 'montage_time' => 75,
                 'type' => 'seat',
+                'vehicle_type' => 'personenauto',
             ],
         ];
 
