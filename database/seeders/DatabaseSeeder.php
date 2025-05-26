@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             WheelModuleSeeder::class,
             SteeringModuleSeeder::class,
             SeatModuleSeeder::class,
+            VehicleSeeder::class,
         ]);
     }
 }
