@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Vehicle;
+use App\Models\Module;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -37,5 +38,29 @@ class DashboardController extends Controller
     public function inkoper()
     {
         return view('dashboards.inkoper');
+    }
+
+    public function createVehicle()
+    {
+        $vehicleTypes = ['step', 'bus', 'scooter'];
+        $modules = Module::all()->groupBy('type');
+        return view('dashboards.create-vehicle', compact('vehicleTypes', 'modules'));
+    }
+
+    public function storeVehicle(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'chassis_module_id' => 'required|exists:modules,id',
+            'engine_module_id' => 'required|exists:modules,id',
+            'wheel_module_id' => 'required|exists:modules,id',
+            'steering_module_id' => 'required|exists:modules,id',
+            'seat_module_id' => 'required|exists:modules,id',
+        ]);
+
+        $vehicle = Vehicle::create($validated);
+
+        return redirect()->route('dashboard.monteur.vehicle', $vehicle)
+            ->with('success', 'Vehicle created successfully!');
     }
 }
