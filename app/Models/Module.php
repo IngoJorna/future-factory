@@ -13,6 +13,7 @@ class Module extends Model
         'price',
         'montage_time',
         'type',
+        'vehicle_type',
     ];
 
     public function chassisModule(): HasOne

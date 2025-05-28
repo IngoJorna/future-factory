@@ -30,7 +30,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     
     Route::get('/dashboard/inkoper', [DashboardController::class, 'inkoper'])
         ->name('dashboard.inkoper');
-    
+
+    // Module creation routes
+    Route::get('/dashboard/inkoper/module/create', [DashboardController::class, 'createModule'])
+        ->name('dashboard.inkoper.module.create');
+    Route::post('/dashboard/inkoper/module', [DashboardController::class, 'storeModule'])
+        ->name('dashboard.inkoper.module.store');
+
     // Fallback dashboard route
     Route::get('/dashboard', function () {
         $user = auth()->user();
