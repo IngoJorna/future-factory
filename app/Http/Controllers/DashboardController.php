@@ -40,11 +40,14 @@ class DashboardController extends Controller
         return view('dashboards.inkoper');
     }
 
-    public function createVehicle()
+    public function createVehicle(Request $request)
     {
-        $vehicleTypes = ['step', 'bus', 'scooter'];
-        $modules = Module::all()->groupBy('type');
-        return view('dashboards.create-vehicle', compact('vehicleTypes', 'modules'));
+        $selectedVehicleType = $request->get('vehicle_type');
+        $modules = Module::when($selectedVehicleType, function($query) use ($selectedVehicleType) {
+            return $query->where('vehicle_type', $selectedVehicleType);
+        })->get()->groupBy('type');
+        
+        return view('dashboards.create-vehicle', compact('modules', 'selectedVehicleType'));
     }
 
     public function storeVehicle(Request $request)
