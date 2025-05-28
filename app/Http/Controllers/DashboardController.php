@@ -162,4 +162,95 @@ class DashboardController extends Controller
         return redirect()->route('dashboard.inkoper')
             ->with('success', 'Module created successfully!');
     }
+
+    public function editModule(Module $module)
+    {
+        return view('dashboards.edit-module', compact('module'));
+    }
+
+    public function updateModule(Request $request, Module $module)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'montage_time' => 'required|numeric|min:0',
+            'vehicle_type' => 'required|string|in:step,fiets,scooter,personenauto,vrachtwagen,bus',
+        ]);
+
+        // Update base module
+        $module->update([
+            'name' => $validated['name'],
+            'price' => $validated['price'],
+            'montage_time' => $validated['montage_time'],
+            'vehicle_type' => $validated['vehicle_type'],
+        ]);
+
+        // Update type-specific module
+        switch ($module->type) {
+            case 'chassis':
+                $request->validate([
+                    'wheel_amount' => 'required|integer|min:1',
+                    'width' => 'required|numeric|min:0',
+                    'height' => 'required|numeric|min:0',
+                    'length' => 'required|numeric|min:0',
+                ]);
+                $module->chassisModule->update([
+                    'vehicle_type' => $validated['vehicle_type'],
+                    'wheel_amount' => $request->wheel_amount,
+                    'width' => $request->width,
+                    'height' => $request->height,
+                    'length' => $request->length,
+                ]);
+                break;
+
+            case 'engine':
+                $request->validate([
+                    'engine_type' => 'required|string|in:electric,combustion,hybrid',
+                    'power' => 'required|numeric|min:0',
+                ]);
+                $module->engineModule->update([
+                    'type' => $request->engine_type,
+                    'power' => $request->power,
+                ]);
+                break;
+
+            case 'wheel':
+                $request->validate([
+                    'wheel_type' => 'required|string|in:alloy,steel,carbon',
+                    'diameter' => 'required|numeric|min:0',
+                    'amount' => 'required|integer|min:1',
+                ]);
+                $module->wheelModule->update([
+                    'wheel_type' => $request->wheel_type,
+                    'diameter' => $request->diameter,
+                    'amount' => $request->amount,
+                ]);
+                break;
+
+            case 'steering':
+                $request->validate([
+                    'shape' => 'required|string|in:round,sport,flat',
+                    'special_modifications' => 'nullable|string|max:255',
+                ]);
+                $module->steeringModule->update([
+                    'shape' => $request->shape,
+                    'special_modifications' => $request->special_modifications,
+                ]);
+                break;
+
+            case 'seat':
+                $request->validate([
+                    'amount' => 'required|integer|min:1',
+                    'material' => 'required|string|in:leather,fabric,synthetic',
+                ]);
+                $module->seatModule->update([
+                    'amount' => $request->amount,
+                    'material' => $request->material,
+                ]);
+                break;
+        }
+
+        return redirect()->route('dashboard.inkoper')
+            ->with('success', 'Module updated successfully!');
+    }
 }

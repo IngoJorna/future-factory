@@ -36,6 +36,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('dashboard.inkoper.module.create');
     Route::post('/dashboard/inkoper/module', [DashboardController::class, 'storeModule'])
         ->name('dashboard.inkoper.module.store');
+    
+    // Module edit routes
+    Route::get('/dashboard/inkoper/module/{module}/edit', [DashboardController::class, 'editModule'])
+        ->name('dashboard.inkoper.module.edit');
+    Route::put('/dashboard/inkoper/module/{module}', [DashboardController::class, 'updateModule'])
+        ->name('dashboard.inkoper.module.update');
 
     // Fallback dashboard route
     Route::get('/dashboard', function () {
