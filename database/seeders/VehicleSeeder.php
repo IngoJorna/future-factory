@@ -9,9 +9,13 @@ class VehicleSeeder extends Seeder
 {
     public function run(): void
     {
+        // Get the test customer
+        $customer = DB::table('users')->where('role', 'klant')->first();
+
         $vehicles = [
             [
                 'name' => 'City Cruiser',
+                'user_id' => $customer->id,
                 'chassis_module_id' => 2, // Family Car Chassis
                 'engine_module_id' => 7, // Electric City Engine
                 'wheel_module_id' => 11, // All-Season City Wheels
@@ -20,6 +24,7 @@ class VehicleSeeder extends Seeder
             ],
             [
                 'name' => 'Luxury Sedan',
+                'user_id' => $customer->id,
                 'chassis_module_id' => 2, // Family Car Chassis
                 'engine_module_id' => 8, // High-Performance Hydrogen
                 'wheel_module_id' => 13, // Summer Sport Wheels
@@ -28,6 +33,7 @@ class VehicleSeeder extends Seeder
             ],
             [
                 'name' => 'Delivery Truck',
+                'user_id' => $customer->id,
                 'chassis_module_id' => 3, // Truck Chassis
                 'engine_module_id' => 10, // Commercial Hydrogen Engine
                 'wheel_module_id' => 14, // Heavy-Duty All-Season
@@ -36,6 +42,7 @@ class VehicleSeeder extends Seeder
             ],
             [
                 'name' => 'City Bus',
+                'user_id' => $customer->id,
                 'chassis_module_id' => 5, // Bus Chassis
                 'engine_module_id' => 10, // Commercial Hydrogen Engine
                 'wheel_module_id' => 14, // Heavy-Duty All-Season
@@ -44,6 +51,7 @@ class VehicleSeeder extends Seeder
             ],
             [
                 'name' => 'Sport Scooter',
+                'user_id' => $customer->id,
                 'chassis_module_id' => 4, // Scooter Chassis
                 'engine_module_id' => 6, // Compact Hydrogen Engine
                 'wheel_module_id' => 11, // All-Season City Wheels

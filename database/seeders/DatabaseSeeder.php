@@ -15,15 +15,12 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             RoleSeeder::class,
-            // First create base modules
             ModuleSeeder::class,
-            // Then create specific module types
             ChassisModuleSeeder::class,
             EngineModuleSeeder::class,
             WheelModuleSeeder::class,
             SteeringModuleSeeder::class,
             SeatModuleSeeder::class,
-            // Finally create vehicles that reference the modules
             VehicleSeeder::class,
         ]);
 

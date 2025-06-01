@@ -11,6 +11,8 @@ return new class extends Migration
         Schema::create('vehicles', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
+            $table->string('status')->default('in_production');
             $table->foreignId('chassis_module_id')->constrained('modules');
             $table->foreignId('engine_module_id')->constrained('modules');
             $table->foreignId('wheel_module_id')->constrained('modules');

@@ -7,6 +7,7 @@ use App\Models\Module;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use App\Models\Timeslot;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
@@ -158,7 +159,33 @@ class DashboardController extends Controller
 
     public function klant()
     {
-        return view('dashboards.klant');
+        // Get the current week's dates
+        $startOfWeek = Carbon::now()->startOfWeek();
+        $dates = [];
+        
+        // Generate dates for the week (Monday to Friday)
+        for ($i = 0; $i < 5; $i++) {
+            $dates[] = $startOfWeek->copy()->addDays($i);
+        }
+
+        // Define time slots
+        $timeSlots = [
+            '09:00 - 11:00',
+            '11:00 - 13:00',
+            '13:00 - 15:00',
+            '15:00 - 17:00'
+        ];
+
+        // Get existing timeslots for the week
+        $existingTimeslots = Timeslot::whereBetween('date', [
+            $startOfWeek->format('Y-m-d'),
+            $startOfWeek->copy()->addDays(4)->format('Y-m-d')
+        ])->with(['vehicle', 'module'])->get();
+
+        // Get customer's vehicles
+        $vehicles = Vehicle::where('user_id', auth()->id())->get();
+
+        return view('dashboards.klant', compact('dates', 'timeSlots', 'existingTimeslots', 'vehicles'));
     }
 
     public function inkoper()
@@ -174,13 +201,16 @@ class DashboardController extends Controller
             return $query->where('vehicle_type', $selectedVehicleType);
         })->get()->groupBy('type');
         
-        return view('dashboards.create-vehicle', compact('modules', 'selectedVehicleType'));
+        $customers = User::where('role', 'klant')->get();
+        
+        return view('dashboards.create-vehicle', compact('modules', 'selectedVehicleType', 'customers'));
     }
 
     public function storeVehicle(Request $request)
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
+            'user_id' => 'required|exists:users,id',
             'vehicle_type' => 'required|string|in:step,fiets,scooter,personenauto,vrachtwagen,bus',
             'chassis_module_id' => 'required|exists:modules,id',
             'engine_module_id' => 'required|exists:modules,id',

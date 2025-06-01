@@ -37,6 +37,18 @@
                                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
                             </div>
 
+                            <!-- Customer Selection -->
+                            <div>
+                                <x-input-label for="user_id" :value="__('Customer')" />
+                                <select name="user_id" id="user_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
+                                    <option value="">Select a customer</option>
+                                    @foreach($customers as $customer)
+                                        <option value="{{ $customer->id }}">{{ $customer->name }}</option>
+                                    @endforeach
+                                </select>
+                                <x-input-error :messages="$errors->get('user_id')" class="mt-2" />
+                            </div>
+
                             <!-- Module Selection -->
                             <div class="space-y-4">
                                 <h3 class="text-lg font-medium">Select Modules</h3>

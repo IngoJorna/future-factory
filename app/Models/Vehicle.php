@@ -9,12 +9,20 @@ class Vehicle extends Model
 {
     protected $fillable = [
         'name',
+        'user_id',
+        'status',
+        'vehicle_type',
         'chassis_module_id',
         'engine_module_id',
         'wheel_module_id',
         'steering_module_id',
         'seat_module_id',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function chassisModule(): BelongsTo
     {
