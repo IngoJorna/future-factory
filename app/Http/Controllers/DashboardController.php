@@ -33,8 +33,8 @@ class DashboardController extends Controller
         $startOfWeek = Carbon::now()->startOfWeek();
         $dates = [];
         
-        // Generate dates for the week
-        for ($i = 0; $i < 7; $i++) {
+        // Generate dates for the week (Monday to Friday)
+        for ($i = 0; $i < 5; $i++) {
             $dates[] = $startOfWeek->copy()->addDays($i);
         }
 
@@ -49,7 +49,7 @@ class DashboardController extends Controller
         // Get existing timeslots for the week
         $existingTimeslots = Timeslot::whereBetween('date', [
             $startOfWeek->format('Y-m-d'),
-            $startOfWeek->copy()->addDays(6)->format('Y-m-d')
+            $startOfWeek->copy()->addDays(4)->format('Y-m-d')
         ])->get();
 
         // Get all vehicles
