@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Vehicle;
 use App\Models\Module;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
+use App\Models\Timeslot;
 
 class DashboardController extends Controller
 {
@@ -27,7 +29,30 @@ class DashboardController extends Controller
 
     public function planner()
     {
-        return view('dashboards.planner');
+        // Get the current week's dates
+        $startOfWeek = Carbon::now()->startOfWeek();
+        $dates = [];
+        
+        // Generate dates for the week
+        for ($i = 0; $i < 7; $i++) {
+            $dates[] = $startOfWeek->copy()->addDays($i);
+        }
+
+        // Define time slots
+        $timeSlots = [
+            '09:00 - 11:00',
+            '11:00 - 13:00',
+            '13:00 - 15:00',
+            '15:00 - 17:00'
+        ];
+
+        // Get existing timeslots for the week
+        $existingTimeslots = Timeslot::whereBetween('date', [
+            $startOfWeek->format('Y-m-d'),
+            $startOfWeek->copy()->addDays(6)->format('Y-m-d')
+        ])->get();
+
+        return view('dashboards.planner', compact('dates', 'timeSlots', 'existingTimeslots'));
     }
 
     public function klant()

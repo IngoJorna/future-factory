@@ -56,6 +56,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Planner routes
+    Route::get('/planner', [App\Http\Controllers\PlannerController::class, 'index'])->name('planner.index');
 });
 
 require __DIR__.'/auth.php';
