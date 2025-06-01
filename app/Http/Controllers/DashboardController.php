@@ -30,16 +30,13 @@ class DashboardController extends Controller
 
     public function planner(Request $request)
     {
-        // Get the current week's dates
         $startOfWeek = Carbon::now()->startOfWeek();
         $dates = [];
         
-        // Generate dates for the week (Monday to Friday)
         for ($i = 0; $i < 5; $i++) {
             $dates[] = $startOfWeek->copy()->addDays($i);
         }
 
-        // Define time slots
         $timeSlots = [
             '09:00 - 11:00',
             '11:00 - 13:00',
@@ -47,16 +44,13 @@ class DashboardController extends Controller
             '15:00 - 17:00'
         ];
 
-        // Get existing timeslots for the week
         $existingTimeslots = Timeslot::whereBetween('date', [
             $startOfWeek->format('Y-m-d'),
             $startOfWeek->copy()->addDays(4)->format('Y-m-d')
         ])->get();
 
-        // Get all vehicles
         $vehicles = Vehicle::all();
         
-        // Get vehicles that have all their modules booked
         $vehiclesWithAllModulesBooked = $vehicles->filter(function($vehicle) use ($existingTimeslots) {
             $bookedModuleIds = $existingTimeslots->pluck('module_id')->filter()->unique();
             $vehicleModuleIds = [
@@ -67,34 +61,26 @@ class DashboardController extends Controller
                 $vehicle->seat_module_id
             ];
             
-            // Check if all vehicle's modules are booked
             return count(array_intersect($vehicleModuleIds, $bookedModuleIds->toArray())) === count($vehicleModuleIds);
         });
 
-        // Get vehicles ready for final assembly (all modules booked but final assembly not done)
         $vehiclesReadyForAssembly = $vehiclesWithAllModulesBooked->filter(function($vehicle) use ($existingTimeslots) {
-            // Get all module bookings for this vehicle
             $vehicleBookings = $existingTimeslots->where('vehicle_id', $vehicle->id)
                 ->whereNotNull('module_id')
                 ->sortBy('date')
                 ->sortBy('starttime');
 
-            // Get the last module booking
             $lastModuleBooking = $vehicleBookings->last();
 
-            // Check if there's no final assembly booking
             $hasFinalAssembly = $existingTimeslots->where('vehicle_id', $vehicle->id)
                 ->whereNull('module_id')
                 ->first();
 
-            // Vehicle is ready for assembly if it has all modules booked and no final assembly
             return $lastModuleBooking && !$hasFinalAssembly;
         });
 
-        // Get available vehicles (those that don't have all modules booked)
         $availableVehicles = $vehicles->whereNotIn('id', $vehiclesWithAllModulesBooked->pluck('id'));
 
-        // Get selected vehicle and its modules if any
         $selectedVehicle = null;
         $availableModules = collect();
         $selectedDate = null;
@@ -108,11 +94,9 @@ class DashboardController extends Controller
             $selectedTime = $request->selected_time;
             
             if ($selectedVehicle) {
-                // Check if this vehicle is ready for final assembly
                 $isFinalAssembly = $vehiclesReadyForAssembly->contains('id', $selectedVehicle->id);
 
                 if ($isFinalAssembly) {
-                    // Get the last module booking datetime
                     $lastModuleBooking = $existingTimeslots->where('vehicle_id', $selectedVehicle->id)
                         ->whereNotNull('module_id')
                         ->sortBy('date')
@@ -123,10 +107,8 @@ class DashboardController extends Controller
                         $lastModuleDateTime = Carbon::parse($lastModuleBooking->date->format('Y-m-d') . ' ' . $lastModuleBooking->starttime->format('H:i'));
                     }
                 } else {
-                    // Get booked module IDs for the week
                     $bookedModuleIds = $existingTimeslots->pluck('module_id')->filter()->unique();
                     
-                    // Get all modules for this vehicle that aren't booked
                     $vehicleModuleIds = [
                         $selectedVehicle->chassis_module_id,
                         $selectedVehicle->engine_module_id,
@@ -159,16 +141,13 @@ class DashboardController extends Controller
 
     public function klant()
     {
-        // Get the current week's dates
         $startOfWeek = Carbon::now()->startOfWeek();
         $dates = [];
         
-        // Generate dates for the week (Monday to Friday)
         for ($i = 0; $i < 5; $i++) {
             $dates[] = $startOfWeek->copy()->addDays($i);
         }
 
-        // Define time slots
         $timeSlots = [
             '09:00 - 11:00',
             '11:00 - 13:00',
@@ -176,13 +155,11 @@ class DashboardController extends Controller
             '15:00 - 17:00'
         ];
 
-        // Get existing timeslots for the week
         $existingTimeslots = Timeslot::whereBetween('date', [
             $startOfWeek->format('Y-m-d'),
             $startOfWeek->copy()->addDays(4)->format('Y-m-d')
         ])->with(['vehicle', 'module'])->get();
 
-        // Get customer's vehicles
         $vehicles = Vehicle::where('user_id', auth()->id())->get();
 
         return view('dashboards.klant', compact('dates', 'timeSlots', 'existingTimeslots', 'vehicles'));
@@ -241,7 +218,6 @@ class DashboardController extends Controller
             'vehicle_type' => 'required|string|in:step,fiets,scooter,personenauto,vrachtwagen,bus',
         ]);
 
-        // Create base module
         $module = Module::create([
             'name' => $validated['name'],
             'price' => $validated['price'],
@@ -250,7 +226,6 @@ class DashboardController extends Controller
             'vehicle_type' => $validated['vehicle_type'],
         ]);
 
-        // Create type-specific module
         switch ($validated['module_type']) {
             case 'chassis':
                 $request->validate([
@@ -333,7 +308,6 @@ class DashboardController extends Controller
             'vehicle_type' => 'required|string|in:step,fiets,scooter,personenauto,vrachtwagen,bus',
         ]);
 
-        // Update base module
         $module->update([
             'name' => $validated['name'],
             'price' => $validated['price'],
@@ -341,7 +315,6 @@ class DashboardController extends Controller
             'vehicle_type' => $validated['vehicle_type'],
         ]);
 
-        // Update type-specific module
         switch ($module->type) {
             case 'chassis':
                 $request->validate([
@@ -420,7 +393,6 @@ class DashboardController extends Controller
             'module_id' => 'nullable|exists:modules,id'
         ]);
 
-        // Check if timeslot is already booked
         $existingTimeslot = Timeslot::where('date', $validated['date'])
             ->where('starttime', $validated['starttime'])
             ->first();
@@ -429,9 +401,7 @@ class DashboardController extends Controller
             return back()->with('error', 'This timeslot is already booked.');
         }
 
-        // If booking a module (not final assembly)
         if ($validated['module_id']) {
-            // Check if module is already booked
             $existingModuleBooking = Timeslot::where('module_id', $validated['module_id'])
                 ->where('date', $validated['date'])
                 ->where('starttime', $validated['starttime'])
@@ -441,7 +411,6 @@ class DashboardController extends Controller
                 return back()->with('error', 'This module is already booked for this timeslot.');
             }
         } else {
-            // For final assembly, check if all modules are booked
             $vehicle = Vehicle::find($validated['vehicle_id']);
             $vehicleModuleIds = [
                 $vehicle->chassis_module_id,
@@ -459,17 +428,14 @@ class DashboardController extends Controller
                 return back()->with('error', 'All modules must be booked before final assembly.');
             }
 
-            // Get the last module booking datetime
             $lastModuleBooking = $bookedModules->sortBy('date')->sortBy('starttime')->last();
             $lastModuleDateTime = Carbon::parse($lastModuleBooking->date->format('Y-m-d') . ' ' . $lastModuleBooking->starttime->format('H:i'));
             $assemblyDateTime = Carbon::parse($validated['date'] . ' ' . $validated['starttime']);
 
-            // Check if assembly is being booked before the last module
             if ($assemblyDateTime->lt($lastModuleDateTime)) {
                 return back()->with('error', 'Final assembly must be booked after the last module installation.');
             }
 
-            // Check if final assembly is already booked
             $existingAssembly = Timeslot::where('vehicle_id', $validated['vehicle_id'])
                 ->whereNull('module_id')
                 ->first();
@@ -479,7 +445,6 @@ class DashboardController extends Controller
             }
         }
 
-        // Create new timeslot
         Timeslot::create($validated);
 
         return back();

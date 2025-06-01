@@ -10,7 +10,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Disable foreign key checks
         Schema::disableForeignKeyConstraints();
 
         $this->call([
@@ -24,7 +23,6 @@ class DatabaseSeeder extends Seeder
             VehicleSeeder::class,
         ]);
 
-        // Re-enable foreign key checks
         Schema::enableForeignKeyConstraints();
     }
 }

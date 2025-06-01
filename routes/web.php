@@ -9,57 +9,29 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    // Role-specific dashboard routes
-    Route::get('/dashboard/monteur', [DashboardController::class, 'monteur'])
-        ->name('dashboard.monteur');
-    
-    // Vehicle creation routes
-    Route::get('/dashboard/monteur/vehicle/create', [DashboardController::class, 'createVehicle'])
-        ->name('dashboard.monteur.vehicle.create');
-    Route::post('/dashboard/monteur/vehicle', [DashboardController::class, 'storeVehicle'])
-        ->name('dashboard.monteur.vehicle.store');
-    
-    Route::get('/dashboard/monteur/vehicle/{vehicle}', [DashboardController::class, 'showVehicle'])
-        ->name('dashboard.monteur.vehicle');
-    
-    Route::get('/dashboard/planner', [DashboardController::class, 'planner'])
-        ->name('dashboard.planner');
-    
-    Route::get('/dashboard/klant', [DashboardController::class, 'klant'])
-        ->name('dashboard.klant');
-    
-    Route::get('/dashboard/inkoper', [DashboardController::class, 'inkoper'])
-        ->name('dashboard.inkoper');
+    Route::get('/dashboard/monteur', [DashboardController::class, 'monteur'])->name('dashboard.monteur');
+    Route::get('/dashboard/klant', [DashboardController::class, 'klant'])->name('dashboard.klant');
+    Route::get('/dashboard/inkoper', [DashboardController::class, 'inkoper'])->name('dashboard.inkoper');
+    Route::get('/dashboard/planner', [DashboardController::class, 'planner'])->name('dashboard.planner');
 
-    // Module creation routes
-    Route::get('/dashboard/inkoper/module/create', [DashboardController::class, 'createModule'])
-        ->name('dashboard.inkoper.module.create');
-    Route::post('/dashboard/inkoper/module', [DashboardController::class, 'storeModule'])
-        ->name('dashboard.inkoper.module.store');
-    
-    // Module edit routes
-    Route::get('/dashboard/inkoper/module/{module}/edit', [DashboardController::class, 'editModule'])
-        ->name('dashboard.inkoper.module.edit');
-    Route::put('/dashboard/inkoper/module/{module}', [DashboardController::class, 'updateModule'])
-        ->name('dashboard.inkoper.module.update');
+    Route::get('/dashboard/monteur/vehicle/{vehicle}', [DashboardController::class, 'showVehicle'])->name('dashboard.monteur.vehicle');
+    Route::get('/dashboard/monteur/create-vehicle', [DashboardController::class, 'createVehicle'])->name('dashboard.monteur.create-vehicle');
+    Route::post('/dashboard/monteur/store-vehicle', [DashboardController::class, 'storeVehicle'])->name('dashboard.monteur.store-vehicle');
 
-    // Fallback dashboard route
+    Route::get('/dashboard/inkoper/create-module', [DashboardController::class, 'createModule'])->name('dashboard.inkoper.create-module');
+    Route::post('/dashboard/inkoper/store-module', [DashboardController::class, 'storeModule'])->name('dashboard.inkoper.store-module');
+    Route::get('/dashboard/inkoper/edit-module/{module}', [DashboardController::class, 'editModule'])->name('dashboard.inkoper.edit-module');
+    Route::put('/dashboard/inkoper/update-module/{module}', [DashboardController::class, 'updateModule'])->name('dashboard.inkoper.update-module');
+
     Route::get('/dashboard', function () {
-        $user = auth()->user();
-        if ($user && $user->role) {
-            return redirect("/dashboard/{$user->role}");
-        }
-        return redirect()->route('dashboard.klant');
+        return view('dashboard');
     })->name('dashboard');
 
-    // Profile routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Planner routes
-    Route::get('/planner', [App\Http\Controllers\DashboardController::class, 'planner'])->name('planner.index');
-    Route::post('/planner/timeslot', [App\Http\Controllers\DashboardController::class, 'bookTimeslot'])->name('planner.timeslot.book');
+    Route::post('/dashboard/planner/book-timeslot', [DashboardController::class, 'bookTimeslot'])->name('dashboard.planner.book-timeslot');
 });
 
 require __DIR__.'/auth.php';

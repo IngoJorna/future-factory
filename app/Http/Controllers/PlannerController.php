@@ -15,7 +15,7 @@ class PlannerController extends Controller
         $dates = [];
         
         // Generate dates for the week
-        for ($i = 0; $i < 7; $i++) {
+        for ($i = 0; $i < 5; $i++) {
             $dates[] = $startOfWeek->copy()->addDays($i);
         }
 
@@ -30,7 +30,7 @@ class PlannerController extends Controller
         // Get existing timeslots for the week
         $existingTimeslots = Timeslot::whereBetween('date', [
             $startOfWeek->format('Y-m-d'),
-            $startOfWeek->copy()->addDays(6)->format('Y-m-d')
+            $startOfWeek->copy()->addDays(4)->format('Y-m-d')
         ])->get();
 
         return view('planner.index', compact('dates', 'timeSlots', 'existingTimeslots'));
