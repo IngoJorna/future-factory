@@ -19,21 +19,21 @@
                         <table class="min-w-full bg-white border border-gray-300">
                             <thead>
                                 <tr>
-                                    <th class="px-4 py-3 border-b text-left">Time</th>
-                                    @foreach($dates as $date)
+                                    <th class="px-4 py-3 border-b text-left">Date</th>
+                                    @foreach($timeSlots as $timeSlot)
                                         <th class="px-4 py-3 border-b text-center">
-                                            {{ $date->format('D d/m') }}
+                                            {{ $timeSlot }}
                                         </th>
                                     @endforeach
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($timeSlots as $timeSlot)
+                                @foreach($dates as $date)
                                     <tr>
                                         <td class="px-4 py-3 border-b font-semibold align-top">
-                                            {{ $timeSlot }}
+                                            {{ $date->format('D d/m') }}
                                         </td>
-                                        @foreach($dates as $date)
+                                        @foreach($timeSlots as $timeSlot)
                                             <td class="px-4 py-3 border-b min-w-[200px]">
                                                 @php
                                                     $slot = $existingTimeslots->first(function($timeslot) use ($date, $timeSlot) {
@@ -49,6 +49,8 @@
                                                         @endif
                                                         @if($slot->module_id)
                                                             <p class="text-sm font-medium">Module: {{ $slot->module->name ?? 'N/A' }}</p>
+                                                        @else
+                                                            <p class="text-sm font-medium text-green-600">Final Assembly</p>
                                                         @endif
                                                     </div>
                                                 @else
@@ -61,6 +63,9 @@
                                                                     <option value="">Select Vehicle</option>
                                                                     @foreach($availableVehicles as $vehicle)
                                                                         <option value="{{ $vehicle->id }}">{{ $vehicle->name }}</option>
+                                                                    @endforeach
+                                                                    @foreach($vehiclesReadyForAssembly as $vehicle)
+                                                                        <option value="{{ $vehicle->id }}">{{ $vehicle->name }} (Ready for Assembly)</option>
                                                                     @endforeach
                                                                 </select>
                                                             </div>
@@ -78,21 +83,48 @@
                                                                     Selected: {{ $selectedVehicle->name }}
                                                                 </div>
                                                                 
-                                                                <select name="module_id" class="w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm">
-                                                                    <option value="">Select Module</option>
-                                                                    @foreach($availableModules as $module)
-                                                                        <option value="{{ $module->id }}">{{ $module->name }} ({{ $module->type }})</option>
-                                                                    @endforeach
-                                                                </select>
-                                                                
-                                                                <div class="flex space-x-2">
-                                                                    <button type="submit" class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                                                                        Book
-                                                                    </button>
-                                                                    <a href="{{ route('planner.index') }}" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center">
-                                                                        Cancel
-                                                                    </a>
-                                                                </div>
+                                                                @if($isFinalAssembly)
+                                                                    @php
+                                                                        $currentDateTime = Carbon\Carbon::parse($selectedDate . ' ' . $selectedTime);
+                                                                        $canBookAssembly = !$lastModuleDateTime || $currentDateTime->gt($lastModuleDateTime);
+                                                                    @endphp
+                                                                    @if($canBookAssembly)
+                                                                        <input type="hidden" name="module_id" value="">
+                                                                        <div class="text-sm font-medium text-green-600">
+                                                                            Final Assembly
+                                                                        </div>
+                                                                        <div class="flex space-x-2">
+                                                                            <button type="submit" class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                                                                Book
+                                                                            </button>
+                                                                            <a href="{{ route('planner.index') }}" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center">
+                                                                                Cancel
+                                                                            </a>
+                                                                        </div>
+                                                                    @else
+                                                                        <div class="text-sm font-medium text-red-600">
+                                                                            Final assembly can only be booked after {{ $lastModuleDateTime->format('D d/m H:i') }}
+                                                                        </div>
+                                                                        <a href="{{ route('planner.index') }}" class="block w-full bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center mt-2">
+                                                                            Cancel
+                                                                        </a>
+                                                                    @endif
+                                                                @else
+                                                                    <select name="module_id" class="w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm">
+                                                                        <option value="">Select Module</option>
+                                                                        @foreach($availableModules as $module)
+                                                                            <option value="{{ $module->id }}">{{ $module->name }} ({{ $module->type }})</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                    <div class="flex space-x-2">
+                                                                        <button type="submit" class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                                                            Book
+                                                                        </button>
+                                                                        <a href="{{ route('planner.index') }}" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center">
+                                                                            Cancel
+                                                                        </a>
+                                                                    </div>
+                                                                @endif
                                                             </div>
                                                         </form>
                                                     @endif

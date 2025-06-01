@@ -68,16 +68,38 @@ class DashboardController extends Controller
             
             // Check if all vehicle's modules are booked
             return count(array_intersect($vehicleModuleIds, $bookedModuleIds->toArray())) === count($vehicleModuleIds);
-        })->pluck('id');
+        });
+
+        // Get vehicles ready for final assembly (all modules booked but final assembly not done)
+        $vehiclesReadyForAssembly = $vehiclesWithAllModulesBooked->filter(function($vehicle) use ($existingTimeslots) {
+            // Get all module bookings for this vehicle
+            $vehicleBookings = $existingTimeslots->where('vehicle_id', $vehicle->id)
+                ->whereNotNull('module_id')
+                ->sortBy('date')
+                ->sortBy('starttime');
+
+            // Get the last module booking
+            $lastModuleBooking = $vehicleBookings->last();
+
+            // Check if there's no final assembly booking
+            $hasFinalAssembly = $existingTimeslots->where('vehicle_id', $vehicle->id)
+                ->whereNull('module_id')
+                ->first();
+
+            // Vehicle is ready for assembly if it has all modules booked and no final assembly
+            return $lastModuleBooking && !$hasFinalAssembly;
+        });
 
         // Get available vehicles (those that don't have all modules booked)
-        $availableVehicles = $vehicles->whereNotIn('id', $vehiclesWithAllModulesBooked);
+        $availableVehicles = $vehicles->whereNotIn('id', $vehiclesWithAllModulesBooked->pluck('id'));
 
         // Get selected vehicle and its modules if any
         $selectedVehicle = null;
         $availableModules = collect();
         $selectedDate = null;
         $selectedTime = null;
+        $isFinalAssembly = false;
+        $lastModuleDateTime = null;
 
         if ($request->has('selected_vehicle_id') && $request->has('selected_date') && $request->has('selected_time')) {
             $selectedVehicle = Vehicle::find($request->selected_vehicle_id);
@@ -85,21 +107,37 @@ class DashboardController extends Controller
             $selectedTime = $request->selected_time;
             
             if ($selectedVehicle) {
-                // Get booked module IDs for the week
-                $bookedModuleIds = $existingTimeslots->pluck('module_id')->filter()->unique();
-                
-                // Get all modules for this vehicle that aren't booked
-                $vehicleModuleIds = [
-                    $selectedVehicle->chassis_module_id,
-                    $selectedVehicle->engine_module_id,
-                    $selectedVehicle->wheel_module_id,
-                    $selectedVehicle->steering_module_id,
-                    $selectedVehicle->seat_module_id
-                ];
-                
-                $availableModules = Module::whereIn('id', $vehicleModuleIds)
-                    ->whereNotIn('id', $bookedModuleIds)
-                    ->get();
+                // Check if this vehicle is ready for final assembly
+                $isFinalAssembly = $vehiclesReadyForAssembly->contains('id', $selectedVehicle->id);
+
+                if ($isFinalAssembly) {
+                    // Get the last module booking datetime
+                    $lastModuleBooking = $existingTimeslots->where('vehicle_id', $selectedVehicle->id)
+                        ->whereNotNull('module_id')
+                        ->sortBy('date')
+                        ->sortBy('starttime')
+                        ->last();
+
+                    if ($lastModuleBooking) {
+                        $lastModuleDateTime = Carbon::parse($lastModuleBooking->date->format('Y-m-d') . ' ' . $lastModuleBooking->starttime->format('H:i'));
+                    }
+                } else {
+                    // Get booked module IDs for the week
+                    $bookedModuleIds = $existingTimeslots->pluck('module_id')->filter()->unique();
+                    
+                    // Get all modules for this vehicle that aren't booked
+                    $vehicleModuleIds = [
+                        $selectedVehicle->chassis_module_id,
+                        $selectedVehicle->engine_module_id,
+                        $selectedVehicle->wheel_module_id,
+                        $selectedVehicle->steering_module_id,
+                        $selectedVehicle->seat_module_id
+                    ];
+                    
+                    $availableModules = Module::whereIn('id', $vehicleModuleIds)
+                        ->whereNotIn('id', $bookedModuleIds)
+                        ->get();
+                }
             }
         }
 
@@ -108,10 +146,13 @@ class DashboardController extends Controller
             'timeSlots', 
             'existingTimeslots', 
             'availableVehicles', 
+            'vehiclesReadyForAssembly',
             'availableModules',
             'selectedVehicle',
             'selectedDate',
-            'selectedTime'
+            'selectedTime',
+            'isFinalAssembly',
+            'lastModuleDateTime'
         ));
     }
 
@@ -346,7 +387,7 @@ class DashboardController extends Controller
             'starttime' => 'required|date_format:H:i',
             'endtime' => 'required|date_format:H:i',
             'vehicle_id' => 'required|exists:vehicles,id',
-            'module_id' => 'required|exists:modules,id'
+            'module_id' => 'nullable|exists:modules,id'
         ]);
 
         // Check if timeslot is already booked
@@ -358,14 +399,54 @@ class DashboardController extends Controller
             return back()->with('error', 'This timeslot is already booked.');
         }
 
-        // Check if module is already booked
-        $existingModuleBooking = Timeslot::where('module_id', $validated['module_id'])
-            ->where('date', $validated['date'])
-            ->where('starttime', $validated['starttime'])
-            ->first();
+        // If booking a module (not final assembly)
+        if ($validated['module_id']) {
+            // Check if module is already booked
+            $existingModuleBooking = Timeslot::where('module_id', $validated['module_id'])
+                ->where('date', $validated['date'])
+                ->where('starttime', $validated['starttime'])
+                ->first();
 
-        if ($existingModuleBooking) {
-            return back()->with('error', 'This module is already booked for this timeslot.');
+            if ($existingModuleBooking) {
+                return back()->with('error', 'This module is already booked for this timeslot.');
+            }
+        } else {
+            // For final assembly, check if all modules are booked
+            $vehicle = Vehicle::find($validated['vehicle_id']);
+            $vehicleModuleIds = [
+                $vehicle->chassis_module_id,
+                $vehicle->engine_module_id,
+                $vehicle->wheel_module_id,
+                $vehicle->steering_module_id,
+                $vehicle->seat_module_id
+            ];
+
+            $bookedModules = Timeslot::whereIn('module_id', $vehicleModuleIds)
+                ->where('vehicle_id', $validated['vehicle_id'])
+                ->get();
+
+            if (count($bookedModules) < count($vehicleModuleIds)) {
+                return back()->with('error', 'All modules must be booked before final assembly.');
+            }
+
+            // Get the last module booking datetime
+            $lastModuleBooking = $bookedModules->sortBy('date')->sortBy('starttime')->last();
+            $lastModuleDateTime = Carbon::parse($lastModuleBooking->date->format('Y-m-d') . ' ' . $lastModuleBooking->starttime->format('H:i'));
+            $assemblyDateTime = Carbon::parse($validated['date'] . ' ' . $validated['starttime']);
+
+            // Check if assembly is being booked before the last module
+            if ($assemblyDateTime->lt($lastModuleDateTime)) {
+                return back()->with('error', 'Final assembly must be booked after the last module installation.');
+            }
+
+            // Check if final assembly is already booked
+            $existingAssembly = Timeslot::where('vehicle_id', $validated['vehicle_id'])
+                ->whereNull('module_id')
+                ->first();
+
+            if ($existingAssembly) {
+                return back()->with('error', 'Final assembly is already booked for this vehicle.');
+            }
         }
 
         // Create new timeslot
