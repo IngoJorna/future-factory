@@ -7,15 +7,21 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @if (session('error'))
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                    <span class="block sm:inline">{{ session('error') }}</span>
+                </div>
+            @endif
+
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <div class="overflow-x-auto">
                         <table class="min-w-full bg-white border border-gray-300">
                             <thead>
                                 <tr>
-                                    <th class="px-4 py-2 border-b">Time</th>
+                                    <th class="px-4 py-3 border-b text-left">Time</th>
                                     @foreach($dates as $date)
-                                        <th class="px-4 py-2 border-b">
+                                        <th class="px-4 py-3 border-b text-center">
                                             {{ $date->format('D d/m') }}
                                         </th>
                                     @endforeach
@@ -24,11 +30,11 @@
                             <tbody>
                                 @foreach($timeSlots as $timeSlot)
                                     <tr>
-                                        <td class="px-4 py-2 border-b font-semibold">
+                                        <td class="px-4 py-3 border-b font-semibold align-top">
                                             {{ $timeSlot }}
                                         </td>
                                         @foreach($dates as $date)
-                                            <td class="px-4 py-2 border-b">
+                                            <td class="px-4 py-3 border-b min-w-[200px]">
                                                 @php
                                                     $slot = $existingTimeslots->first(function($timeslot) use ($date, $timeSlot) {
                                                         return $timeslot->date->format('Y-m-d') === $date->format('Y-m-d') &&
@@ -37,18 +43,59 @@
                                                 @endphp
                                                 
                                                 @if($slot)
-                                                    <div class="bg-blue-100 p-2 rounded">
+                                                    <div class="bg-blue-100 p-3 rounded h-full">
                                                         @if($slot->vehicle_id)
-                                                            <p class="text-sm">Vehicle: {{ $slot->vehicle->name ?? 'N/A' }}</p>
+                                                            <p class="text-sm font-medium">Vehicle: {{ $slot->vehicle->name ?? 'N/A' }}</p>
                                                         @endif
                                                         @if($slot->module_id)
-                                                            <p class="text-sm">Module: {{ $slot->module->name ?? 'N/A' }}</p>
+                                                            <p class="text-sm font-medium">Module: {{ $slot->module->name ?? 'N/A' }}</p>
                                                         @endif
                                                     </div>
                                                 @else
-                                                    <div class="h-16 border border-dashed border-gray-300 rounded hover:bg-gray-50 cursor-pointer">
-                                                        <span class="text-gray-400 text-sm">Available</span>
-                                                    </div>
+                                                    @if(!$selectedVehicle || ($selectedDate !== $date->format('Y-m-d') || $selectedTime !== substr($timeSlot, 0, 5)))
+                                                        <form action="{{ route('planner.index') }}" method="GET" class="h-full">
+                                                            <input type="hidden" name="selected_date" value="{{ $date->format('Y-m-d') }}">
+                                                            <input type="hidden" name="selected_time" value="{{ substr($timeSlot, 0, 5) }}">
+                                                            <div class="space-y-2">
+                                                                <select name="selected_vehicle_id" onchange="this.form.submit()" class="w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm">
+                                                                    <option value="">Select Vehicle</option>
+                                                                    @foreach($availableVehicles as $vehicle)
+                                                                        <option value="{{ $vehicle->id }}">{{ $vehicle->name }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                            </div>
+                                                        </form>
+                                                    @else
+                                                        <form action="{{ route('planner.timeslot.book') }}" method="POST" class="h-full">
+                                                            @csrf
+                                                            <input type="hidden" name="date" value="{{ $date->format('Y-m-d') }}">
+                                                            <input type="hidden" name="starttime" value="{{ substr($timeSlot, 0, 5) }}">
+                                                            <input type="hidden" name="endtime" value="{{ substr($timeSlot, 8, 5) }}">
+                                                            <input type="hidden" name="vehicle_id" value="{{ $selectedVehicle->id }}">
+                                                            
+                                                            <div class="space-y-2">
+                                                                <div class="text-sm font-medium text-gray-700">
+                                                                    Selected: {{ $selectedVehicle->name }}
+                                                                </div>
+                                                                
+                                                                <select name="module_id" class="w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm">
+                                                                    <option value="">Select Module</option>
+                                                                    @foreach($availableModules as $module)
+                                                                        <option value="{{ $module->id }}">{{ $module->name }} ({{ $module->type }})</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                
+                                                                <div class="flex space-x-2">
+                                                                    <button type="submit" class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                                                        Book
+                                                                    </button>
+                                                                    <a href="{{ route('planner.index') }}" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center">
+                                                                        Cancel
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    @endif
                                                 @endif
                                             </td>
                                         @endforeach

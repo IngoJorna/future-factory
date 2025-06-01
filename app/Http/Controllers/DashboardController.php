@@ -27,7 +27,7 @@ class DashboardController extends Controller
         return view('dashboards.vehicle-details', compact('vehicle', 'totalPrice'));
     }
 
-    public function planner()
+    public function planner(Request $request)
     {
         // Get the current week's dates
         $startOfWeek = Carbon::now()->startOfWeek();
@@ -52,7 +52,67 @@ class DashboardController extends Controller
             $startOfWeek->copy()->addDays(6)->format('Y-m-d')
         ])->get();
 
-        return view('dashboards.planner', compact('dates', 'timeSlots', 'existingTimeslots'));
+        // Get all vehicles
+        $vehicles = Vehicle::all();
+        
+        // Get vehicles that have all their modules booked
+        $vehiclesWithAllModulesBooked = $vehicles->filter(function($vehicle) use ($existingTimeslots) {
+            $bookedModuleIds = $existingTimeslots->pluck('module_id')->filter()->unique();
+            $vehicleModuleIds = [
+                $vehicle->chassis_module_id,
+                $vehicle->engine_module_id,
+                $vehicle->wheel_module_id,
+                $vehicle->steering_module_id,
+                $vehicle->seat_module_id
+            ];
+            
+            // Check if all vehicle's modules are booked
+            return count(array_intersect($vehicleModuleIds, $bookedModuleIds->toArray())) === count($vehicleModuleIds);
+        })->pluck('id');
+
+        // Get available vehicles (those that don't have all modules booked)
+        $availableVehicles = $vehicles->whereNotIn('id', $vehiclesWithAllModulesBooked);
+
+        // Get selected vehicle and its modules if any
+        $selectedVehicle = null;
+        $availableModules = collect();
+        $selectedDate = null;
+        $selectedTime = null;
+
+        if ($request->has('selected_vehicle_id') && $request->has('selected_date') && $request->has('selected_time')) {
+            $selectedVehicle = Vehicle::find($request->selected_vehicle_id);
+            $selectedDate = $request->selected_date;
+            $selectedTime = $request->selected_time;
+            
+            if ($selectedVehicle) {
+                // Get booked module IDs for the week
+                $bookedModuleIds = $existingTimeslots->pluck('module_id')->filter()->unique();
+                
+                // Get all modules for this vehicle that aren't booked
+                $vehicleModuleIds = [
+                    $selectedVehicle->chassis_module_id,
+                    $selectedVehicle->engine_module_id,
+                    $selectedVehicle->wheel_module_id,
+                    $selectedVehicle->steering_module_id,
+                    $selectedVehicle->seat_module_id
+                ];
+                
+                $availableModules = Module::whereIn('id', $vehicleModuleIds)
+                    ->whereNotIn('id', $bookedModuleIds)
+                    ->get();
+            }
+        }
+
+        return view('dashboards.planner', compact(
+            'dates', 
+            'timeSlots', 
+            'existingTimeslots', 
+            'availableVehicles', 
+            'availableModules',
+            'selectedVehicle',
+            'selectedDate',
+            'selectedTime'
+        ));
     }
 
     public function klant()
@@ -277,5 +337,40 @@ class DashboardController extends Controller
 
         return redirect()->route('dashboard.inkoper')
             ->with('success', 'Module updated successfully!');
+    }
+
+    public function bookTimeslot(Request $request)
+    {
+        $validated = $request->validate([
+            'date' => 'required|date',
+            'starttime' => 'required|date_format:H:i',
+            'endtime' => 'required|date_format:H:i',
+            'vehicle_id' => 'required|exists:vehicles,id',
+            'module_id' => 'required|exists:modules,id'
+        ]);
+
+        // Check if timeslot is already booked
+        $existingTimeslot = Timeslot::where('date', $validated['date'])
+            ->where('starttime', $validated['starttime'])
+            ->first();
+
+        if ($existingTimeslot) {
+            return back()->with('error', 'This timeslot is already booked.');
+        }
+
+        // Check if module is already booked
+        $existingModuleBooking = Timeslot::where('module_id', $validated['module_id'])
+            ->where('date', $validated['date'])
+            ->where('starttime', $validated['starttime'])
+            ->first();
+
+        if ($existingModuleBooking) {
+            return back()->with('error', 'This module is already booked for this timeslot.');
+        }
+
+        // Create new timeslot
+        Timeslot::create($validated);
+
+        return back();
     }
 }

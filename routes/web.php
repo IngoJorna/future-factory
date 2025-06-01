@@ -58,7 +58,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Planner routes
-    Route::get('/planner', [App\Http\Controllers\PlannerController::class, 'index'])->name('planner.index');
+    Route::get('/planner', [App\Http\Controllers\DashboardController::class, 'planner'])->name('planner.index');
+    Route::post('/planner/timeslot', [App\Http\Controllers\DashboardController::class, 'bookTimeslot'])->name('planner.timeslot.book');
 });
 
 require __DIR__.'/auth.php';
