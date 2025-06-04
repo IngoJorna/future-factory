@@ -9,7 +9,6 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <!-- Module Type Selection Form -->
                     <form method="GET" action="{{ route('dashboard.inkoper.create-module') }}" class="mb-6">
                         <div>
                             <x-input-label for="module_type" :value="__('Module Type')" />
@@ -29,28 +28,24 @@
                             @csrf
                             <input type="hidden" name="module_type" value="{{ $selectedModuleType }}">
 
-                            <!-- Module Name -->
                             <div>
                                 <x-input-label for="name" :value="__('Module Name')" />
                                 <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" required />
                                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
                             </div>
 
-                            <!-- Price -->
                             <div>
                                 <x-input-label for="price" :value="__('Price (€)')" />
                                 <x-text-input id="price" name="price" type="number" step="0.01" class="mt-1 block w-full" required />
                                 <x-input-error :messages="$errors->get('price')" class="mt-2" />
                             </div>
 
-                            <!-- Montage Time -->
                             <div>
                                 <x-input-label for="montage_time" :value="__('Montage Time (hours)')" />
                                 <x-text-input id="montage_time" name="montage_time" type="number" step="0.5" class="mt-1 block w-full" required />
                                 <x-input-error :messages="$errors->get('montage_time')" class="mt-2" />
                             </div>
 
-                            <!-- Vehicle Type (for all modules) -->
                             <div>
                                 <x-input-label for="vehicle_type" :value="__('Vehicle Type')" />
                                 <select name="vehicle_type" id="vehicle_type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
@@ -65,7 +60,6 @@
                                 <x-input-error :messages="$errors->get('vehicle_type')" class="mt-2" />
                             </div>
 
-                            <!-- Type-specific Fields -->
                             @if($selectedModuleType === 'chassis')
                                 <div>
                                     <x-input-label for="wheel_amount" :value="__('Number of Wheels')" />

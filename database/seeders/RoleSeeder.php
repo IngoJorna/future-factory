@@ -10,7 +10,6 @@ class RoleSeeder extends Seeder
 {
     public function run(): void
     {
-        // Test user for Monteur role
         User::create([
             'name' => 'Test Monteur',
             'email' => 'monteur@test.com',
@@ -18,7 +17,6 @@ class RoleSeeder extends Seeder
             'role' => 'monteur',
         ]);
 
-        // Test user for Planner role
         User::create([
             'name' => 'Test Planner',
             'email' => 'planner@test.com',
@@ -26,7 +24,6 @@ class RoleSeeder extends Seeder
             'role' => 'planner',
         ]);
 
-        // Test user for Klant role
         User::create([
             'name' => 'Test Klant',
             'email' => 'klant@test.com',
@@ -34,7 +31,6 @@ class RoleSeeder extends Seeder
             'role' => 'klant',
         ]);
 
-        // Test user for Inkoper role
         User::create([
             'name' => 'Test Inkoper',
             'email' => 'inkoper@test.com',

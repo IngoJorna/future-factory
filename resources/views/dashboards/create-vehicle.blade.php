@@ -9,7 +9,6 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <!-- Vehicle Type Selection Form -->
                     <form method="GET" action="{{ route('dashboard.monteur.create-vehicle') }}" class="mb-6">
                         <div>
                             <x-input-label for="vehicle_type" :value="__('Vehicle Type')" />
@@ -30,14 +29,12 @@
                             @csrf
                             <input type="hidden" name="vehicle_type" value="{{ $selectedVehicleType }}">
 
-                            <!-- Vehicle Name -->
                             <div>
                                 <x-input-label for="name" :value="__('Vehicle Name')" />
                                 <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" required />
                                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
                             </div>
 
-                            <!-- Customer Selection -->
                             <div>
                                 <x-input-label for="user_id" :value="__('Customer')" />
                                 <select name="user_id" id="user_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
@@ -49,11 +46,9 @@
                                 <x-input-error :messages="$errors->get('user_id')" class="mt-2" />
                             </div>
 
-                            <!-- Module Selection -->
                             <div class="space-y-4">
                                 <h3 class="text-lg font-medium">Select Modules</h3>
 
-                                <!-- Chassis Module -->
                                 <div>
                                     <x-input-label for="chassis_module_id" :value="__('Chassis Module')" />
                                     <select name="chassis_module_id" id="chassis_module_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
@@ -67,7 +62,6 @@
                                     <x-input-error :messages="$errors->get('chassis_module_id')" class="mt-2" />
                                 </div>
 
-                                <!-- Engine Module -->
                                 <div>
                                     <x-input-label for="engine_module_id" :value="__('Engine Module')" />
                                     <select name="engine_module_id" id="engine_module_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
@@ -81,7 +75,6 @@
                                     <x-input-error :messages="$errors->get('engine_module_id')" class="mt-2" />
                                 </div>
 
-                                <!-- Wheel Module -->
                                 <div>
                                     <x-input-label for="wheel_module_id" :value="__('Wheel Module')" />
                                     <select name="wheel_module_id" id="wheel_module_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
@@ -95,7 +88,6 @@
                                     <x-input-error :messages="$errors->get('wheel_module_id')" class="mt-2" />
                                 </div>
 
-                                <!-- Steering Module -->
                                 <div>
                                     <x-input-label for="steering_module_id" :value="__('Steering Module')" />
                                     <select name="steering_module_id" id="steering_module_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
@@ -109,7 +101,6 @@
                                     <x-input-error :messages="$errors->get('steering_module_id')" class="mt-2" />
                                 </div>
 
-                                <!-- Seat Module -->
                                 <div>
                                     <x-input-label for="seat_module_id" :value="__('Seat Module')" />
                                     <select name="seat_module_id" id="seat_module_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>

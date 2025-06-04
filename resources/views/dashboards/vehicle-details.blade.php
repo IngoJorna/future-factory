@@ -12,7 +12,6 @@
                     <h3 class="text-2xl font-bold mb-6">{{ $vehicle->name }}</h3>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- Chassis Module -->
                         <div class="border rounded-lg p-4">
                             <h4 class="font-semibold text-lg mb-2">Chassis</h4>
                             <p class="text-gray-600">{{ $vehicle->chassisModule->name }}</p>
@@ -22,7 +21,6 @@
                             <p class="mt-2 font-medium">€{{ number_format($vehicle->chassisModule->price, 2) }}</p>
                         </div>
 
-                        <!-- Engine Module -->
                         <div class="border rounded-lg p-4">
                             <h4 class="font-semibold text-lg mb-2">Engine</h4>
                             <p class="text-gray-600">{{ $vehicle->engineModule->name }}</p>
@@ -32,7 +30,6 @@
                             <p class="mt-2 font-medium">€{{ number_format($vehicle->engineModule->price, 2) }}</p>
                         </div>
 
-                        <!-- Wheel Module -->
                         <div class="border rounded-lg p-4">
                             <h4 class="font-semibold text-lg mb-2">Wheels</h4>
                             <p class="text-gray-600">{{ $vehicle->wheelModule->name }}</p>
@@ -42,7 +39,6 @@
                             <p class="mt-2 font-medium">€{{ number_format($vehicle->wheelModule->price, 2) }}</p>
                         </div>
 
-                        <!-- Steering Module -->
                         <div class="border rounded-lg p-4">
                             <h4 class="font-semibold text-lg mb-2">Steering</h4>
                             <p class="text-gray-600">{{ $vehicle->steeringModule->name }}</p>
@@ -52,7 +48,6 @@
                             <p class="mt-2 font-medium">€{{ number_format($vehicle->steeringModule->price, 2) }}</p>
                         </div>
 
-                        <!-- Seat Module -->
                         <div class="border rounded-lg p-4">
                             <h4 class="font-semibold text-lg mb-2">Seats</h4>
                             <p class="text-gray-600">{{ $vehicle->seatModule->name }}</p>
@@ -63,12 +58,10 @@
                         </div>
                     </div>
 
-                    <!-- Total Price -->
                     <div class="mt-8 p-4 bg-gray-50 rounded-lg">
                         <h4 class="text-xl font-bold">Total Price: €{{ number_format($totalPrice, 2) }}</h4>
                     </div>
 
-                    <!-- Back Button -->
                     <div class="mt-6">
                         <a href="{{ route('dashboard.monteur') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
                             Back to Vehicle List
