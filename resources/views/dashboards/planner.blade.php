@@ -55,7 +55,7 @@
                                                     </div>
                                                 @else
                                                     @if(!$selectedVehicle || ($selectedDate !== $date->format('Y-m-d') || $selectedTime !== substr($timeSlot, 0, 5)))
-                                                        <form action="{{ route('planner.index') }}" method="GET" class="h-full">
+                                                        <form action="{{ route('dashboard.planner') }}" method="GET" class="h-full">
                                                             <input type="hidden" name="selected_date" value="{{ $date->format('Y-m-d') }}">
                                                             <input type="hidden" name="selected_time" value="{{ substr($timeSlot, 0, 5) }}">
                                                             <div class="space-y-2">
@@ -71,7 +71,7 @@
                                                             </div>
                                                         </form>
                                                     @else
-                                                        <form action="{{ route('planner.timeslot.book') }}" method="POST" class="h-full">
+                                                        <form action="{{ route('dashboard.planner.book-timeslot') }}" method="POST" class="h-full">
                                                             @csrf
                                                             <input type="hidden" name="date" value="{{ $date->format('Y-m-d') }}">
                                                             <input type="hidden" name="starttime" value="{{ substr($timeSlot, 0, 5) }}">
@@ -97,7 +97,7 @@
                                                                             <button type="submit" class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                                                                                 Book
                                                                             </button>
-                                                                            <a href="{{ route('planner.index') }}" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center">
+                                                                            <a href="{{ route('dashboard.planner') }}" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center">
                                                                                 Cancel
                                                                             </a>
                                                                         </div>
@@ -105,7 +105,7 @@
                                                                         <div class="text-sm font-medium text-red-600">
                                                                             Final assembly can only be booked after {{ $lastModuleDateTime->format('D d/m H:i') }}
                                                                         </div>
-                                                                        <a href="{{ route('planner.index') }}" class="block w-full bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center mt-2">
+                                                                        <a href="{{ route('dashboard.planner') }}" class="block w-full bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center mt-2">
                                                                             Cancel
                                                                         </a>
                                                                     @endif
@@ -120,7 +120,7 @@
                                                                         <button type="submit" class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                                                                             Book
                                                                         </button>
-                                                                        <a href="{{ route('planner.index') }}" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center">
+                                                                        <a href="{{ route('dashboard.planner') }}" class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 text-center">
                                                                             Cancel
                                                                         </a>
                                                                     </div>

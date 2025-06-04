@@ -11,7 +11,7 @@
                 <div class="p-6 text-gray-900">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-lg font-medium">Vehicles:</h3>
-                        <a href="{{ route('dashboard.monteur.vehicle.create') }}" 
+                        <a href="{{ route('dashboard.monteur.create-vehicle') }}" 
                            class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
                             Create Vehicle
                         </a>

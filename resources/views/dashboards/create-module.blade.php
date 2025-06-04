@@ -10,7 +10,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <!-- Module Type Selection Form -->
-                    <form method="GET" action="{{ route('dashboard.inkoper.module.create') }}" class="mb-6">
+                    <form method="GET" action="{{ route('dashboard.inkoper.create-module') }}" class="mb-6">
                         <div>
                             <x-input-label for="module_type" :value="__('Module Type')" />
                             <select name="module_type" id="module_type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" onchange="this.form.submit()">
@@ -25,7 +25,7 @@
                     </form>
 
                     @if($selectedModuleType)
-                        <form method="POST" action="{{ route('dashboard.inkoper.module.store') }}" class="space-y-6">
+                        <form method="POST" action="{{ route('dashboard.inkoper.store-module') }}" class="space-y-6">
                             @csrf
                             <input type="hidden" name="module_type" value="{{ $selectedModuleType }}">
 

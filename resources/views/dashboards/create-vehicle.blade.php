@@ -10,7 +10,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <!-- Vehicle Type Selection Form -->
-                    <form method="GET" action="{{ route('dashboard.monteur.vehicle.create') }}" class="mb-6">
+                    <form method="GET" action="{{ route('dashboard.monteur.create-vehicle') }}" class="mb-6">
                         <div>
                             <x-input-label for="vehicle_type" :value="__('Vehicle Type')" />
                             <select name="vehicle_type" id="vehicle_type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" onchange="this.form.submit()">
@@ -26,7 +26,7 @@
                     </form>
 
                     @if($selectedVehicleType)
-                        <form method="POST" action="{{ route('dashboard.monteur.vehicle.store') }}" class="space-y-6">
+                        <form method="POST" action="{{ route('dashboard.monteur.store-vehicle') }}" class="space-y-6">
                             @csrf
                             <input type="hidden" name="vehicle_type" value="{{ $selectedVehicleType }}">
 

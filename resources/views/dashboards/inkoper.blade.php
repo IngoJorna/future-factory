@@ -11,7 +11,7 @@
                 <div class="p-6 text-gray-900">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-lg font-medium">Modules:</h3>
-                        <a href="{{ route('dashboard.inkoper.module.create') }}" 
+                        <a href="{{ route('dashboard.inkoper.create-module') }}" 
                            class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
                             Create Module
                         </a>
@@ -45,7 +45,7 @@
                                     </div>
                                 </div>
                                 <div class="mt-4 flex justify-end">
-                                    <a href="{{ route('dashboard.inkoper.module.edit', $module) }}" 
+                                    <a href="{{ route('dashboard.inkoper.edit-module', $module) }}" 
                                        class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
                                         Edit Module
                                     </a>

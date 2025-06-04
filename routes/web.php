@@ -13,7 +13,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard/klant', [DashboardController::class, 'klant'])->name('dashboard.klant');
     Route::get('/dashboard/inkoper', [DashboardController::class, 'inkoper'])->name('dashboard.inkoper');
     Route::get('/dashboard/planner', [DashboardController::class, 'planner'])->name('dashboard.planner');
-
     Route::get('/dashboard/monteur/vehicle/{vehicle}', [DashboardController::class, 'showVehicle'])->name('dashboard.monteur.vehicle');
     Route::get('/dashboard/monteur/create-vehicle', [DashboardController::class, 'createVehicle'])->name('dashboard.monteur.create-vehicle');
     Route::post('/dashboard/monteur/store-vehicle', [DashboardController::class, 'storeVehicle'])->name('dashboard.monteur.store-vehicle');
